@@ -1,1 +1,1 @@
-Welcome to the nyaa-watcher wiki!
+# Getting Started
