@@ -3,7 +3,7 @@
 * [Parameters](#parameters)
 * [Image Tags](#image-tags)
 
-# [docker cli](https://docs.docker.com/engine/reference/commandline/cli/)
+# [Docker CLI](https://docs.docker.com/engine/reference/commandline/cli/)
 
 * Use the `docker run` command to **create and start** the container.
 * Use the `docker create` command to **only create** the container.
