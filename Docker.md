@@ -39,7 +39,7 @@ docker pull resortdocker/nyaa-watcher:latest
 * Open the Docker Desktop application and click the **Images** tab in the left sidebar.
 * Within the list of images and under the **Actions** column, click the **Run** button for the `nyaa-watcher` image.
 * In the **Optional Settings** dropdown, input both of your **host volume paths** for the `/downloads` and `/watcher` **container paths**.
-* Click the **Run** to start the container.
+* Click **Run** to start the container.
 
 > You can enable Docker to run at startup to automatically start the container.
 
