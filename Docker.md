@@ -1,14 +1,6 @@
-# Docker Installation
-
-The nyaa-watcher image can be used on **any platform that supports containers**. If you're using a Windows or Mac desktop/laptop and don't have Docker installed already, visit the [Docker release notes](https://docs.docker.com/desktop/release-notes/) for the latest version.
-
-# Running the Container
+# Parameters
 
 All image tags can be found on [Docker Hub](https://hub.docker.com/r/resortdocker/nyaa-watcher/tags).
-
-You can create and run the container using the [**docker cli**](#docker-cli) or with the [**Docker Desktop**](#docker-desktop) GUI.
-
-## Parameters
 
 The syntax for the volume parameter is `<host>:<container>`.
 
@@ -19,7 +11,7 @@ The syntax for the volume parameter is `<host>:<container>`.
 | `-e LOG_LEVEL`  | Log information level **(Optional)**. `INFO` (default) or `DEBUG` |
 | `-e LOG_TIPS`   | Show tips in the log **(Optional)**. `true` (default) or `false`  |
 
-## [docker cli](https://docs.docker.com/engine/reference/commandline/cli/)
+# [docker cli](https://docs.docker.com/engine/reference/commandline/cli/)
 
 * Use the `docker run` command to **create and start** the container.
 * Use the `docker create` command to **only create** the container.
@@ -44,7 +36,9 @@ docker run
   resortdocker/nyaa-watcher:latest
 ```
 
-## [Docker Desktop](https://docs.docker.com/desktop/release-notes/)
+# [Docker Desktop](https://docs.docker.com/desktop/release-notes/)
+
+Docker Desktop is available for [Mac]() and [Windows]()  and don't have Docker installed already, visit the [Docker release notes](https://docs.docker.com/desktop/release-notes/) for the latest version.
 
 * Use the `docker pull` command to pull the latest image from Docker Hub.
 ```docker
