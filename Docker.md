@@ -46,7 +46,7 @@ docker run
 
 ## [Docker Desktop](https://docs.docker.com/desktop/release-notes/)
 
-* Run the `docker pull` command to pull the latest image from Docker Hub.
+* Use the `docker pull` command to pull the latest image from Docker Hub.
 ```docker
 docker pull resortdocker/nyaa-watcher:latest
 ```
