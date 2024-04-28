@@ -1,15 +1,10 @@
-# Parameters
+<!-- no toc -->
+# Table of Contents
 
-All image tags can be found on [Docker Hub](https://hub.docker.com/r/resortdocker/nyaa-watcher/tags).
-
-The syntax for the volume parameter is `<host>:<container>`.
-
-| Parameter       | Description                                                       |
-|-----------------|-------------------------------------------------------------------|
-| `-v /downloads` | Directory for downloaded torrent files.                           |
-| `-v /watcher`   | Directory for watcher JSON files.                                 |
-| `-e LOG_LEVEL`  | Log information level **(Optional)**. `INFO` (default) or `DEBUG` |
-| `-e LOG_TIPS`   | Show tips in the log **(Optional)**. `true` (default) or `false`  |
+* [Docker CLI](#docker-cli)
+* [Docker Desktop](#docker-desktop)
+* [Parameters](#parameters)
+* [Image Tags](#image-tags)
 
 # [docker cli](https://docs.docker.com/engine/reference/commandline/cli/)
 
@@ -38,7 +33,7 @@ docker run
 
 # [Docker Desktop](https://docs.docker.com/desktop/release-notes/)
 
-Docker Desktop is available for [Mac]() and [Windows]()  and don't have Docker installed already, visit the [Docker release notes](https://docs.docker.com/desktop/release-notes/) for the latest version.
+Docker Desktop is available for [Mac](https://docs.docker.com/desktop/install/mac-install/) and [Windows](https://docs.docker.com/desktop/install/windows-install/).
 
 * Use the `docker pull` command to pull the latest image from Docker Hub.
 ```docker
@@ -50,3 +45,18 @@ docker pull resortdocker/nyaa-watcher:latest
 * Click the **Run** to start the container.
 
 > You can enable Docker to run at startup to automatically start the container.
+
+# Parameters
+
+The syntax for the volume parameter is `<host>:<container>`.
+
+| Parameter       | Description                                                       |
+|-----------------|-------------------------------------------------------------------|
+| `-v /downloads` | Directory for downloaded torrent files.                           |
+| `-v /watcher`   | Directory for watcher JSON files.                                 |
+| `-e LOG_LEVEL`  | Log information level **(Optional)**. `INFO` (default) or `DEBUG` |
+| `-e LOG_TIPS`   | Show tips in the log **(Optional)**. `true` (default) or `false`  |
+
+# Image Tags
+
+All image tags can be found on [Docker Hub](https://hub.docker.com/r/resortdocker/nyaa-watcher/tags).
