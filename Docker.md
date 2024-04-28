@@ -1,6 +1,3 @@
-<!-- omit in toc -->
-# Table of Contents
-
 * [Docker CLI](#docker-cli)
 * [Docker Desktop](#docker-desktop)
 * [Parameters](#parameters)
