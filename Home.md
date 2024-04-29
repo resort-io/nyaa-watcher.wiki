@@ -26,6 +26,9 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
 
 **In any case**, if a **`exclude_regex` pattern** finds a match, the torrent file **will not be downloaded**.
 
+> See the [***subscriptions.json* section**](https://github.com/resort-io/nyaa-watcher/blob/main/SETUP.md#subscriptionsjson) in the setup documentation for more information on `watchlist` values.
+
+
 # Supported Domains
 
 Text.
