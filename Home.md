@@ -8,7 +8,7 @@
 4. ***(Optional)*** Use the [**webhooks.json generator**](https://www.online-python.com/tmoXYrqd6A) to get a **custom JSON string** and **paste it into** `webhooks.json`.
 5. Start the watcher.
 
-> #### Important Notes
+> **Important Notes**
 > 
 > * Any JSON file that is missing from the `/watcher` container directory will be generated at startup.
 > * The watcher will need to be restarted **after making any changes** to a JSON file.
