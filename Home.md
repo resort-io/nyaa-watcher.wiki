@@ -28,6 +28,100 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
 
 > See the [***subscriptions.json* section**](https://github.com/resort-io/nyaa-watcher/blob/main/SETUP.md#subscriptionsjson) in the setup documentation for more information on `watchlist` values.
 
+# Examples of `subscriptions.json`
+
+```json
+{
+    "interval_sec": 600,
+    "subscriptions": [
+        {
+            "username": "Foo",
+            "rss": "https://nyaa.si/?page=rss&u=Foo",
+            "watchlist": [
+                {
+                    "name": "Demon Slayer",
+                    "tags": [
+                        "Demon Slayer",
+                        "Kimetsu no Yaiba"
+                    ],
+                    "regex": [
+                        "S[0-9]{2}E[0-9]{2}"
+                    ],
+                    "webhooks": [
+                        "Friends Server"
+                    ]
+                },
+                {
+                    "name": "One Piece",
+                    "regex": [
+                        "One Piece - (1[0-9][6-9][3-9]|1[0-9][7-9][0-9]|1[1-9][0-9]{2}|[2-9][0-9]{3})"
+                    ],
+                    "exclude_regex": [
+                        "x264"
+                    ],
+                    "webhooks": [
+                        "Notification Server"
+                    ]
+                }
+            ],
+            "previous_hash": "23870945yufh2w837u49ifwh0834957ufh203847"
+        },
+        {
+            "username": "Bar",
+            "rss": "https://nyaa.si/?page=rss&u=Bar",
+            "watchlist": [
+                {
+                    "tags": [
+                        "My Hero Academia",
+                        "Boku no Hero Academia"
+                    ]
+                }
+            ],
+            "previous_hash": "09q873w4yt0qw9834yhfg089yq083794uyf7689r"
+          }
+    ]
+}
+```
+
+# Examples of `webhooks.json`
+
+* `Friends Server` - Sends a notification with a **custom title** and ** custom description**, plus the **size** and **published date** properties.
+* `Notifications Server` - Sends a notification with the **default title** and **all six** properties in a custom order.
+
+```json
+{
+    "webhooks": [
+        {
+            "name": "Friends Server",
+            "url": "https://discord.com/api/webhooks/RANDOM_STRING/RANDOM_STRING",
+            "notifications": {
+                "title": "$uploader uploaded a new torrent!",
+                "description": "Starting download for $title.",
+                "show_category": 0,
+                "show_downloads": 0,
+                "show_leechers": 0,
+                "show_published": 2,
+                "show_seeders": 0,
+                "show_size": 1
+            }
+        },
+        {
+            "name": "Notifications Server",
+            "url": "https://discord.com/api/webhooks/RANDOM_STRING/RANDOM_STRING",
+            "notifications": {
+                "title": "",
+                "description": "",
+                "show_category": 3,
+                "show_downloads": 4,
+                "show_leechers": 6,
+                "show_published": 1,
+                "show_seeders": 5,
+                "show_size": 2
+            }
+        }
+    ]
+}
+```
 
 # Supported Domains
 
