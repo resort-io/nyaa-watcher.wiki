@@ -125,4 +125,4 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
 
 # Supported Domains
 
-Text.
+(WIP)
