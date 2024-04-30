@@ -3,9 +3,9 @@
 **To begin watching** follow these steps:
 
 1. Create a **`subscriptions.json` file** in the `/watcher` container directory.
-2. Use the [**subscriptions.json generator**](https://www.online-python.com/5w9JMmfQid) to get a **custom JSON string** and **paste it into** `subscriptions.json`.
+2. Use the [**subscriptions.json generator**](https://onlinegdb.com/hsnOWQY6W) to get a **custom JSON string** and **paste it into** `subscriptions.json`.
 3. ***(Optional)*** Create a **`webhooks.json` file** in the `/watcher` container directory.
-4. ***(Optional)*** Use the [**webhooks.json generator**](https://www.online-python.com/tmoXYrqd6A) to get a **custom JSON string** and **paste it into** `webhooks.json`.
+4. ***(Optional)*** Use the [**webhooks.json generator**](https://onlinegdb.com/3o648M3tp) to get a **custom JSON string** and **paste it into** `webhooks.json`.
 5. Start the watcher.
 
 > **Important Notes**
