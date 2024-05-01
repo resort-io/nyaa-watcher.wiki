@@ -49,7 +49,7 @@ The syntax for the volume parameter is `<host>:<container>`.
 
 | Parameter       | Description                                                                                                                        |
 |-----------------|------------------------------------------------------------------------------------------------------------------------------------|
-| `-v /downloads` | Directory for downloaded torrent files. You can point your torrent client to this directory to automatically download these files. |
+| `-v /downloads` | Directory for downloaded torrent files. You can point your torrent client to this directory to automatically download the torrents. |
 | `-v /watcher`   | Directory for watcher JSON files.                                                                                                  |
 | `-e LOG_LEVEL`  | Log information level **(Optional)**. `INFO` (default) or `DEBUG`                                                                  |
 | `-e LOG_TIPS`   | Show tips in the log **(Optional)**. `true` (default) or `false`                                                                   |
