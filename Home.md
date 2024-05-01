@@ -36,6 +36,61 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
 
 # Examples of `subscriptions.json`
 
+* `Foo` **Subscription** - Contains watchlist entry for *One Piece*. **No webhook** is used, so the `name` value is **not necessary**.
+
+```json
+{
+    "interval_sec": 600,
+    "subscriptions": [
+        {
+            "username": "Foo",
+            "rss": "https://nyaa.si/?page=rss&u=Foo",
+            "watchlist": [
+                {
+                    "regex": [
+                        "One Piece - (1[0-9][6-9][3-9]|1[0-9][7-9][0-9]|1[1-9][0-9]{2}|[2-9][0-9]{3})"
+                    ]
+                }
+            ],
+            "previous_hash": ""
+        }
+    ]
+}
+```
+
+* `Foo` **Subscription** - Contains watchlist entries for *Demon Slayer* and sends notifications via its `FooBar` webhook.
+
+```json
+{
+    "interval_sec": 600,
+    "subscriptions": [
+        {
+            "username": "Foo",
+            "rss": "https://nyaa.si/?page=rss&u=Foo",
+            "watchlist": [
+                {
+                    "name": "Demon Slayer",
+                    "tags": [
+                        "Demon Slayer",
+                        "Kimetsu no Yaiba"
+                    ],
+                    "regex": [
+                        "S[0-9]{2}E[0-9]{2}"
+                    ],
+                    "webhooks": [
+                        "FooBar"
+                    ]
+                }
+            ],
+            "previous_hash": ""
+        }
+    ]
+}
+```
+
+* `Foo` **Subscription** - Contains watchlist entries for *Demon Slayer* and *One Piece*. Both watchlists send notifications via their webhooks.
+* `Bar` **Subscription** - Contains watchlist entry for *My Hero Academia*. **No webhook** is used, so the `name` value is **not necessary**.
+
 ```json
 {
     "interval_sec": 600,
@@ -83,16 +138,39 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
                     ]
                 }
             ],
-            "previous_hash": "09q873w4yt0qw9834yhfg089yq083794uyf7689r"
-          }
+            "previous_hash": ""
+        }
     ]
 }
 ```
 
 # Examples of `webhooks.json`
 
-* `Friends Server` - Sends a notification with a **custom title** and ** custom description**, plus the **size** and **published date** properties.
-* `Notifications Server` - Sends a notification with the **default title** and **all six** properties in a custom order.
+* `FooBar` **Webhook** - Sends a notification with a **custom title** and **custom description**, and **no** other properties.
+
+```json
+{
+    "webhooks": [
+        {
+            "name": "FooBar",
+            "url": "https://discord.com/api/webhooks/RANDOM_STRING/RANDOM_STRING",
+            "notifications": {
+                "title": "$uploader uploaded a new torrent!",
+                "description": "Starting torrent download for $title.",
+                "show_category": 0,
+                "show_downloads": 0,
+                "show_leechers": 0,
+                "show_published": 0,
+                "show_seeders": 0,
+                "show_size": 0
+            }
+        }
+    ]
+}
+```
+
+* `Friends Server` **Webhook** - Sends a notification with a **custom title** and **custom description**, plus the **size** and **published date** properties.
+* `Notifications Server` **Webhook** - Sends a notification with the **default title** and **all six** properties in a custom order.
 
 ```json
 {
