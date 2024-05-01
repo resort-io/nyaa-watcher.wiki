@@ -1,3 +1,8 @@
+* [Getting Started](#getting-started)
+* [Triggering Download](#triggering-download)
+* [Examples of `subscriptions.json`](#examples-of-subscriptionsjson)
+* [Examples of `webhooks.json`](#examples-of-webhooksjson)
+
 # Getting Started
 
 **To begin watching** follow these steps:
