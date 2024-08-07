@@ -22,15 +22,17 @@
 
 # Triggering Download
 
-When the watcher searches for new torrents, the **subscriptions are checked sequentially**, and only reads the latest torrents **since the last search**.
+When the watcher searches for new torrents, the **subscriptions are checked sequentially**, and only reads the latest torrents up until **the last torrent of the previous search**.
 
-Each **torrent title** is compared to **every `watchlist` entry within a subscription** and will download a torrent file if **one of the following** conditions are met:
+When the `watchlist` value ***is*** present, each **torrent title** is compared to **every `watchlist` entry within a subscription** and will download a torrent file if **one of the following** conditions are met:
 
 * When a `tag` value finds a match and there are **no** `regex` patterns.
 * When a `regex` pattern finds a match and there are **no** `tag` values.
 * When **both** a `tag` value and a `regex` pattern finds a match.
 
 **In any case**, if a **`exclude_regex` pattern** finds a match, the torrent file **will not be downloaded**.
+
+When the `watchlist` value ***is not*** present, **every new torrent upload** will be downloaded from a subscription.
 
 > See the [***subscriptions.json* section**](https://github.com/resort-io/nyaa-watcher/blob/main/SETUP.md#subscriptionsjson) in the setup documentation for more information on `watchlist` values.
 
@@ -57,6 +59,8 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
     ]
 }
 ```
+
+***
 
 * `Foo` **Subscription** - Contains watchlist entries for *Demon Slayer* and sends notifications via its `FooBar` webhook.
 
@@ -87,6 +91,8 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
     ]
 }
 ```
+
+***
 
 * `Foo` **Subscription** - Contains watchlist entries for *Demon Slayer* and *One Piece*. Both watchlists send notifications via their webhooks.
 * `Bar` **Subscription** - Contains watchlist entry for *My Hero Academia*. **No webhook** is used, so the `name` value is **not necessary**.
@@ -144,6 +150,22 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
 }
 ```
 
+* `Foo` **Subscription** - Contains no `watchlist` and a `webhooks` value.
+
+```json
+{
+    "interval_sec": 600,
+    "subscriptions": [
+        {
+            "username": "Foo",
+            "rss": "https://nyaa.si/?page=rss&u=Foo",
+            "webhooks": ["Notification Server"],
+            "previous_hash": ""
+        }
+    ]
+}
+```
+
 # Examples of `webhooks.json`
 
 * `FooBar` **Webhook** - Sends a notification with a **custom title** and **custom description**, and **no** other properties.
@@ -168,6 +190,8 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
     ]
 }
 ```
+
+***
 
 * `Friends Server` **Webhook** - Sends a notification with a **custom title** and **custom description**, plus the **size** and **published date** properties.
 * `Notifications Server` **Webhook** - Sends a notification with the **default title** and **all six** properties in a custom order.
@@ -201,6 +225,40 @@ Each **torrent title** is compared to **every `watchlist` entry within a subscri
                 "show_published": 1,
                 "show_seeders": 5,
                 "show_size": 2
+            }
+        }
+    ]
+}
+```
+
+***
+
+* `Friends Server` **Webhook** - Sends a notification with the default properties.
+
+```json
+{
+    "webhooks": [
+        {
+            "name": "Friends Server",
+            "url": "https://discord.com/api/webhooks/RANDOM_STRING/RANDOM_STRING"
+        }
+    ]
+}
+```
+
+***
+
+* `Friends Server` **Webhook** - Sends a notification with the default properties, but with removed properties.
+
+```json
+{
+    "webhooks": [
+        {
+            "name": "Friends Server",
+            "url": "https://discord.com/api/webhooks/RANDOM_STRING/RANDOM_STRING",
+            "notifications": {
+                "show_category": 0,
+                "show_leechers": 0
             }
         }
     ]
