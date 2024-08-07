@@ -152,7 +152,7 @@ When the `watchlist` value ***is not*** present, **every new torrent upload** wi
 
 ***
 
-* `Foo` **Subscription** - Contains no `watchlist` and a `webhooks` value.
+* `Foo` **Subscription** - Contains no `watchlist` with a `webhooks` value.
 
 ```json
 {
@@ -172,7 +172,7 @@ When the `watchlist` value ***is not*** present, **every new torrent upload** wi
 
 ***
 
-* `Foo` **Subscription** - Contains no `watchlist` and a `webhooks` value.
+* `Foo` **Subscription** - Contains a *watchlist-scoped* and a *subscription-scoped* `webhooks` values. Each `watchlist` entry will notify each of their own `webhooks` values, as well as to each of the subscription `webhooks` values.
 
 ```json
 {
@@ -188,6 +188,14 @@ When the `watchlist` value ***is not*** present, **every new torrent upload** wi
                     ],
                     "webhooks": [
                         "Friends Server"
+                    ]
+                },
+                {
+                    "tags": [
+                        "Jujutsu Kaisen"
+                    ],
+                    "webhooks": [
+                        "Other Server"
                     ]
                 }
             ],
