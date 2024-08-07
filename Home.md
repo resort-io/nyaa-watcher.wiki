@@ -150,6 +150,8 @@ When the `watchlist` value ***is not*** present, **every new torrent upload** wi
 }
 ```
 
+***
+
 * `Foo` **Subscription** - Contains no `watchlist` and a `webhooks` value.
 
 ```json
@@ -159,7 +161,39 @@ When the `watchlist` value ***is not*** present, **every new torrent upload** wi
         {
             "username": "Foo",
             "rss": "https://nyaa.si/?page=rss&u=Foo",
-            "webhooks": ["Notification Server"],
+            "webhooks": [
+                "Notification Server"
+            ],
+            "previous_hash": ""
+        }
+    ]
+}
+```
+
+***
+
+* `Foo` **Subscription** - Contains no `watchlist` and a `webhooks` value.
+
+```json
+{
+    "interval_sec": 600,
+    "subscriptions": [
+        {
+            "username": "Foo",
+            "rss": "https://nyaa.si/?page=rss&u=Foo",
+            "watchlist": [
+                {
+                    "tags": [
+                        "My Hero Academia"
+                    ],
+                    "webhooks": [
+                        "Friends Server"
+                    ]
+                }
+            ],
+            "webhooks": [
+                "Notification Server"
+            ],
             "previous_hash": ""
         }
     ]
